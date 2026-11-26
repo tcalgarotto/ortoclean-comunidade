@@ -4,7 +4,7 @@
 
 O OrtoClean é um sistema de gestão para clínicas odontológicas. A recepção acompanha conversas e agendamentos, a equipe clínica consulta o prontuário e registra o atendimento, e a gestão acompanha orçamentos e o financeiro no mesmo painel.
 
-[Conheça o OrtoClean](https://ortoclean.duckdns.org/) · [Entre no painel](https://ortoclean.duckdns.org/login) · [Veja as novidades](CHANGELOG.md) · [Abra uma issue](https://github.com/tcalgarotto/ortoclean-comunidade/issues/new/choose)
+[Conheça o OrtoClean](https://ortoclean.duckdns.org/) · [Entre no painel](https://ortoclean.duckdns.org/login) · [Veja as novidades](https://github.com/tcalgarotto/ortoclean-comunidade/releases) · [Abra uma issue](https://github.com/tcalgarotto/ortoclean-comunidade/issues/new/choose)
 
 ## O que você pode fazer no OrtoClean
 
@@ -33,6 +33,6 @@ Consulte as [issues existentes](https://github.com/tcalgarotto/ortoclean-comunid
 
 ## Acompanhe as atualizações
 
-O [histórico de novidades](CHANGELOG.md) reúne mudanças relevantes para quem usa o produto. Para receber avisos no GitHub, selecione **Watch → Custom → Releases** no topo do repositório.
+As [notas de novidades](https://github.com/tcalgarotto/ortoclean-comunidade/releases) mostram o que mudou no OrtoClean depois que a atualização chega ao painel. Para receber avisos no GitHub, selecione **Watch → Custom → Releases** no topo do repositório.
 
 Este repositório é a central pública de manuais, novidades e feedback do OrtoClean.
