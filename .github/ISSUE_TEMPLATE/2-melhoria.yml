@@ -1,0 +1,20 @@
+name: Sugerir uma melhoria
+description: Conte o que poderia facilitar sua rotina no OrtoClean.
+labels: ["melhoria"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Esta issue será pública.** Descreva a rotina com exemplos fictícios e mantenha dados clínicos e pessoais fora da publicação."
+  - type: textarea
+    id: rotina
+    attributes:
+      label: O que você precisa fazer hoje?
+      description: Diga em qual área do OrtoClean e o que dificulta a tarefa.
+    validations:
+      required: true
+  - type: textarea
+    id: melhoria
+    attributes:
+      label: Que mudança ajudaria?
+    validations:
+      required: true

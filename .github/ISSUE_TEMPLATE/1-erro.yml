@@ -1,0 +1,32 @@
+name: Relatar um erro
+description: Algo no OrtoClean funcionou de forma diferente do esperado.
+labels: ["erro"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Esta issue será pública.** Use exemplos fictícios. Mantenha fora do relato dados de pacientes, conversas, senhas e informações da clínica."
+  - type: input
+    id: area
+    attributes:
+      label: Em que tela aconteceu?
+      placeholder: Agenda, Pacientes, Inbox, Vendas ou Financeiro
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir o erro?
+      description: Descreva os passos com um exemplo fictício.
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: O que aconteceu e o que você esperava?
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Aparelho e navegador
+      placeholder: Celular Android no Chrome, por exemplo

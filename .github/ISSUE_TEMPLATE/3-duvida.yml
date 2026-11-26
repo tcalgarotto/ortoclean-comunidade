@@ -1,0 +1,14 @@
+name: Tirar uma dúvida
+description: Pergunte como usar um recurso ou sugira uma atualização nos manuais.
+labels: ["dúvida"]
+body:
+  - type: markdown
+    attributes:
+      value: "Consulte os [manuais](https://github.com/tcalgarotto/ortoclean-comunidade#manuais-de-uso). **Esta issue será pública.** Use exemplos fictícios. Para assuntos de conta ou prontuário, use o [contato oficial](https://ortoclean.duckdns.org/privacidade)."
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: Qual é sua dúvida?
+      description: Informe a tela e, se aplicável, o manual que você consultou.
+    validations:
+      required: true
