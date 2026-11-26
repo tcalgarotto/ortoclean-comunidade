@@ -1,0 +1,22 @@
+body:
+- type: markdown
+  attributes:
+    value: 'Publique um comunicado para a comunidade. Se for sobre uma melhoria, confirme
+      que ela já está disponível.
+
+
+      **O anúncio é público.** Use exemplos fictícios e publique somente informações
+      que podem ser compartilhadas com os usuários.'
+- type: textarea
+  id: comunicado
+  attributes:
+    label: O que precisa ser comunicado?
+    description: Explique o que mudou ou aconteceu e quem é afetado.
+  validations:
+    required: true
+- type: textarea
+  id: orientacao
+  attributes:
+    label: O que o usuário precisa fazer?
+    description: Inclua o prazo, o caminho no painel ou o link da nota pública quando
+      aplicável.

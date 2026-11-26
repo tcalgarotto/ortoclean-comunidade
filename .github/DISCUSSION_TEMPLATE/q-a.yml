@@ -1,0 +1,29 @@
+body:
+- type: markdown
+  attributes:
+    value: 'Pergunte como usar o OrtoClean. Se encontrou um erro, use o [formulário
+      de erro](https://github.com/tcalgarotto/ortoclean-comunidade/issues/new?template=1-erro.yml).
+
+
+      **A discussão é pública.** Use exemplos fictícios e mantenha dados de pacientes,
+      credenciais e informações da clínica fora da publicação. Para assuntos privados,
+      use o [contato oficial](https://ortoclean.duckdns.org/privacidade).'
+- type: input
+  id: area
+  attributes:
+    label: Em qual tela ou recurso?
+    description: Por exemplo, Agenda, Pacientes ou Inbox.
+  validations:
+    required: true
+- type: textarea
+  id: pergunta
+  attributes:
+    label: Qual é sua dúvida?
+    description: Diga o que deseja fazer e onde surgiu a dúvida.
+  validations:
+    required: true
+- type: textarea
+  id: tentativa
+  attributes:
+    label: O que você já tentou?
+    description: Se consultou um manual, indique qual.

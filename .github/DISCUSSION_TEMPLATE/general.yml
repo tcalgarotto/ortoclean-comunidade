@@ -1,0 +1,22 @@
+body:
+- type: markdown
+  attributes:
+    value: 'Converse sobre o uso do OrtoClean na rotina da clínica. Use Q&A para perguntas
+      sobre um fluxo específico.
+
+
+      **A discussão é pública.** Use exemplos fictícios e mantenha dados de pacientes,
+      credenciais e informações da clínica fora da publicação. Para assuntos privados,
+      use o [contato oficial](https://ortoclean.duckdns.org/privacidade).'
+- type: textarea
+  id: assunto
+  attributes:
+    label: O que você quer discutir?
+    description: Apresente o assunto e explique por que ele pode interessar à comunidade.
+  validations:
+    required: true
+- type: textarea
+  id: contribuicao
+  attributes:
+    label: Que troca você procura?
+    description: Se quiser, deixe uma pergunta para quem também usa o OrtoClean.

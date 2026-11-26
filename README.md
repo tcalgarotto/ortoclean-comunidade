@@ -27,9 +27,9 @@ A disponibilidade dos recursos depende do plano, das permissões do seu acesso e
 
 ## Participe da comunidade
 
-Consulte as [issues existentes](https://github.com/tcalgarotto/ortoclean-comunidade/issues?q=is%3Aissue) antes de abrir uma nova. Com sua conta do GitHub, você pode [reportar um erro, sugerir uma melhoria ou tirar uma dúvida](https://github.com/tcalgarotto/ortoclean-comunidade/issues/new/choose).
+Use [Discussions](https://github.com/tcalgarotto/ortoclean-comunidade/discussions) para tirar dúvidas, conversar sobre ideias e compartilhar dicas de uso. Para registrar um erro ou uma melhoria para acompanhamento, consulte as [issues existentes](https://github.com/tcalgarotto/ortoclean-comunidade/issues?q=is%3Aissue) e [abra uma issue](https://github.com/tcalgarotto/ortoclean-comunidade/issues/new/choose).
 
-**As issues são públicas.** Use exemplos fictícios e mantenha fora dos relatos nomes, telefones, documentos, conversas, prontuários, senhas e chaves. Para assuntos de conta, privacidade ou segurança, use o contato indicado no [site oficial](https://ortoclean.duckdns.org/privacidade).
+**As issues e discussões são públicas.** Use exemplos fictícios e mantenha fora dos relatos nomes, telefones, documentos, conversas, prontuários, senhas e chaves. Para assuntos de conta, privacidade ou segurança, use o contato indicado no [site oficial](https://ortoclean.duckdns.org/privacidade).
 
 ## Acompanhe as atualizações
 

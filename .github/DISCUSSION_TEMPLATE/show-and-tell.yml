@@ -1,0 +1,24 @@
+body:
+- type: markdown
+  attributes:
+    value: 'Compartilhe uma maneira de organizar o trabalho com o OrtoClean. Para
+      ilustrar a rotina, monte um exemplo fictício.
+
+
+      **A discussão é pública.** Use exemplos fictícios e mantenha dados de pacientes,
+      credenciais e informações da clínica fora da publicação. Para assuntos privados,
+      use o [contato oficial](https://ortoclean.duckdns.org/privacidade).'
+- type: textarea
+  id: rotina
+  attributes:
+    label: Que rotina você organizou?
+    description: Diga qual recurso usa e que problema ele ajuda a resolver.
+  validations:
+    required: true
+- type: textarea
+  id: dica
+  attributes:
+    label: Como outra clínica pode fazer o mesmo?
+    description: Descreva os passos ou compartilhe uma dica prática.
+  validations:
+    required: true

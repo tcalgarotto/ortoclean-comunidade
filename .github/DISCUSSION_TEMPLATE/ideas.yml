@@ -1,0 +1,24 @@
+body:
+- type: markdown
+  attributes:
+    value: 'Use esta categoria para discutir uma ideia e ouvir outras clínicas. Pesquise
+      as discussões antes de iniciar outra sobre o mesmo assunto.
+
+
+      **A discussão é pública.** Use exemplos fictícios e mantenha dados de pacientes,
+      credenciais e informações da clínica fora da publicação. Para assuntos privados,
+      use o [contato oficial](https://ortoclean.duckdns.org/privacidade).'
+- type: textarea
+  id: rotina
+  attributes:
+    label: Que tarefa você quer facilitar?
+    description: Descreva o que faz hoje e o que toma mais tempo ou causa retrabalho.
+  validations:
+    required: true
+- type: textarea
+  id: proposta
+  attributes:
+    label: Que mudança ajudaria?
+    description: Conte como imagina usar a melhoria e qual seria seu benefício.
+  validations:
+    required: true
