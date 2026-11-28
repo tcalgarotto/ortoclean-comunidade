@@ -1,0 +1,86 @@
+name: Forward repository events to OpenBot
+
+on:
+  push:
+    branches:
+      - main
+  pull_request_target:
+  pull_request_review:
+  pull_request_review_comment:
+  issue_comment:
+  issues:
+  check_run:
+    types: [completed]
+  status:
+  workflow_dispatch:
+
+# This workflow only reads the event file and sends a fixed, minimal envelope.
+# It never checks out or executes code from a pull request.
+permissions: {}
+
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Forward event
+        env:
+          OPENBOT_WEBHOOK_SECRET: ${{ secrets.OPENBOT_WEBHOOK_SECRET }}
+          OPENBOT_WEBHOOK_URL: https://signal.openbot.run/v1/webhooks/29d717b9-fc2e-4be0-958c-da163d223eb5
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_PATH: ${{ github.event_path }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${OPENBOT_WEBHOOK_SECRET:-}" ]]; then
+            echo "::warning::OPENBOT_WEBHOOK_SECRET is unavailable for this event; no request was sent."
+            exit 0
+          fi
+
+          event_name="$EVENT_NAME"
+          if [[ "$event_name" == "pull_request_target" ]]; then
+            event_name="pull_request"
+          fi
+
+          body="$(
+            jq -c --arg type "$event_name" '
+              {
+                type: $type,
+                data: {
+                  repository: (.repository.full_name // null),
+                  action: (.action // null),
+                  ref: (.ref // null),
+                  after: (.after // null),
+                  number: (.number // .issue.number // .pull_request.number // null),
+                  sha: (
+                    .after
+                    // .check_run.head_sha
+                    // .workflow_run.head_sha
+                    // .pull_request.head.sha
+                    // null
+                  ),
+                  conclusion: (
+                    .check_run.conclusion
+                    // .workflow_run.conclusion
+                    // .state
+                    // null
+                  ),
+                  check_run_id: (.check_run.id // null),
+                  workflow_run_id: (.workflow_run.id // null)
+                }
+              }
+            ' "$EVENT_PATH"
+          )"
+
+          timestamp="$(date +%s)"
+          delivery="${RUN_ID}-${RUN_ATTEMPT}"
+          signature="$(
+            printf '%s.%s.%s' "$timestamp" "$delivery" "$body" |
+              openssl dgst -sha256 -hmac "$OPENBOT_WEBHOOK_SECRET" -hex |
+              awk '{print $2}'
+          )"
+
+          curl --fail-with-body --silent --show-error             --retry 2 --retry-delay 2             --connect-timeout 10 --max-time 30             -X POST "$OPENBOT_WEBHOOK_URL"             -H 'Content-Type: application/json'             -H "X-OpenBot-Timestamp: $timestamp"             -H "X-OpenBot-Delivery: $delivery"             -H "X-OpenBot-Signature: sha256=$signature"             --data-binary "$body"
